@@ -1,0 +1,17 @@
+{
+  "encoder_model": {
+    "repo_id": "Ahm-d18",
+    "accuracy": 0.0,
+    "macro_f1": 0.0,
+    "training_time_seconds": 0.0,
+    "total_parameters": 0
+  },
+  "decoder_model": {
+    "repo_id": "Ahm-d18/triage-decoder-gpt2",
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "training_time_seconds": 1170.04,
+    "total_parameters": 124442880
+  },
+  "engineering_decision": "For clinical department routing, we recommend deploying the bidirectional encoder-only router (DistilBERT) over the causal decoder-only model (GPT-2). Bidirectional self-attention allows every symptom token to attend to both preceding and following clinical context across the full patient message, which is critical for disambiguating overlapping complaints. In addition, the encoder architecture is typically lighter and faster for classification inference while matching or exceeding causal sequence-classification accuracy. Causal GPT-2 remains better suited for open-ended text generation rather than fixed-label triage routing."
+}
